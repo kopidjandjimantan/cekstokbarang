@@ -1,50 +1,46 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#d71920">
-  <title>CEK STOK BARANG</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#d71920"><title>CEK STOK BARANG</title>
   <style>
-    :root{font-family:Arial,Helvetica,sans-serif;color:#252525;background:#f3f4f6}
-    *{box-sizing:border-box}body{margin:0}.header{background:#d71920;color:#fff;padding:28px 22px 30px}
-    .header h1{font-size:25px;margin:0 0 12px;font-weight:700}.header p{font-size:17px;margin:0}
-    main{max-width:760px;margin:0 auto;padding:28px 20px 40px}.section-title{font-size:23px;margin:0 0 24px}
-    label{display:block;font-size:18px;font-weight:700;margin:0 0 12px}.field{width:100%;height:58px;border:1px solid #cfd2d6;border-radius:16px;background:#fff;padding:0 18px;font-size:22px;outline:none}
-    .field:focus{border:2px solid #222}.btn{width:100%;height:62px;margin-top:14px;border:0;border-radius:16px;background:#d71920;color:#fff;font-size:20px;font-weight:700;cursor:pointer}
-    .btn:disabled{opacity:.65;cursor:wait}.hint{color:#666;line-height:1.45;font-size:15px;margin:14px 0 28px}
-    .result-title{font-size:23px;margin:28px 0 16px}.empty,.result{background:#fff;border:1px solid #e1e3e6;border-radius:16px;padding:18px;line-height:1.5}
-    .empty{color:#666}.row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #eee}.row:last-child{border:0}.key{color:#666}.value{font-weight:700;text-align:right;overflow-wrap:anywhere}
-    footer{color:#777;font-size:13px;margin-top:26px}.notice{margin-top:14px;padding:12px;border-radius:12px;background:#fff4e5;color:#795000;font-size:14px;line-height:1.45}
-    @media(min-width:600px){.header{padding-left:max(22px,calc((100% - 720px)/2));}.header h1{font-size:28px}}
+    :root{--red:#d71920;--bg:#f3f4f6;--ink:#242424;--muted:#666;--line:#d7d9dd;--card:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    header{background:var(--red);color:#fff;padding:28px 22px 30px}header h1{font-size:25px;margin:0 0 10px;font-weight:800}header p{font-size:17px;margin:0;opacity:.96}
+    main{max-width:760px;margin:0 auto;padding:26px 18px 40px}.section-title{font-size:23px;margin:4px 0 22px;font-weight:750}
+    label{display:block;font-weight:700;font-size:16px;margin:18px 0 9px}input{width:100%;border:1px solid var(--line);border-radius:16px;background:#fff;padding:17px 16px;font-size:20px;outline:none;color:#111}input:focus{border:2px solid #222;padding:16px 15px}
+    button{width:100%;border:0;border-radius:16px;background:var(--red);color:white;font-size:19px;font-weight:700;padding:17px;margin-top:14px;cursor:pointer}button:disabled{opacity:.65;cursor:wait}
+    .hint{font-size:14px;line-height:1.5;color:var(--muted);margin:12px 0}.result-title{font-size:22px;margin:28px 0 14px}.status{padding:16px 0;font-size:16px;color:var(--muted)}
+    .card{background:var(--card);border:1px solid #e1e2e5;border-radius:16px;padding:18px;margin-top:12px;box-shadow:0 2px 8px #00000008}.product-name{font-size:20px;font-weight:750;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field small{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field strong{font-size:16px;overflow-wrap:anywhere}.stock{background:#fff5f5;border:1px solid #f2c5c7;border-radius:14px;padding:14px;margin-top:14px}.stock small{display:block;color:#7d2428}.stock strong{display:block;color:var(--red);font-size:30px;margin-top:4px}.foot{font-size:12px;color:#777;margin-top:28px}
+    @media(max-width:420px){header{padding:25px 20px}main{padding:24px 16px}.grid{grid-template-columns:1fr 1fr}input{font-size:18px}}
   </style>
 </head>
 <body>
-  <header class="header">
-    <h1>CEK STOK BARANG</h1>
-    <p>▦ &nbsp;Pencarian produk &amp; informasi stok</p>
-  </header>
-  <main>
-    <h2 class="section-title">Cari barang</h2>
-    <form id="searchForm">
-      <label for="plu">PLU produk</label>
-      <input class="field" id="plu" name="plu" inputmode="numeric" autocomplete="off" placeholder="Masukkan PLU atau barcode" required>
-      <button class="btn" id="searchButton" type="submit">Cari</button>
-    </form>
-    <p class="hint">Masukkan PLU atau barcode produk untuk mencari informasi barang.</p>
-    <h2 class="result-title">Hasil pencarian</h2>
-    <div class="empty" id="result" aria-live="polite">Belum ada hasil pencarian.</div>
-    <div class="notice">Tahap awal: tampilan sudah disiapkan. Koneksi API akan diaktifkan setelah parameter toko dan autentikasi API dari aplikasi sumber berhasil diverifikasi.</div>
-    <footer>CEK STOK BARANG · Versi awal 0.1.0 · Mode baca saja</footer>
-  </main>
-  <script>
-    document.getElementById('searchForm').addEventListener('submit', function(e){
-      e.preventDefault();
-      const plu=document.getElementById('plu').value.trim();
-      const result=document.getElementById('result');
-      if(!plu){result.textContent='Masukkan PLU atau barcode terlebih dahulu.';return;}
-      result.textContent='Tampilan siap. Koneksi ke API belum diaktifkan; data stok belum diminta dari server.';
-    });
-  </script>
-</body>
-</html>
+<header><h1>CEK STOK BARANG</h1><p>▦ &nbsp;Pencarian produk & informasi stok</p></header>
+<main>
+  <h2 class="section-title">Cari barang</h2>
+  <label for="storeId">Kode toko / Store ID</label>
+  <input id="storeId" inputmode="numeric" autocomplete="off" placeholder="Masukkan kode toko">
+  <label for="plu">PLU produk</label>
+  <input id="plu" inputmode="numeric" autocomplete="off" placeholder="Masukkan PLU atau barcode">
+  <button id="searchBtn" type="button">Cari</button>
+  <p class="hint">Pencarian mengambil data dari server CHECK EXPIRED PRO. Masukkan Store ID yang digunakan oleh aplikasi sumber. Data hanya dibaca, tidak ada perubahan ke server.</p>
+  <h2 class="result-title">Hasil pencarian</h2>
+  <div id="result" class="status" aria-live="polite">Masukkan kode toko dan PLU untuk memulai.</div>
+  <div class="foot">CEK STOK BARANG · Versi 0.2.0 · Mode baca saja</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const result=$('result'),button=$('searchBtn');
+function val(obj,keys){for(const k of keys){if(obj&&obj[k]!==undefined&&obj[k]!==null&&obj[k]!== '')return obj[k]}return '—'}
+function esc(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(data){let d=data?.data??data?.result??data?.product??data;if(Array.isArray(d)){if(!d.length)throw new Error('Produk tidak ditemukan pada data server.');d=d[0]}if(!d||typeof d!=='object')throw new Error('Format jawaban server tidak dikenali.');
+ const name=val(d,['descp','desc','description','product_name','nama_barang','name']);
+ const plu=val(d,['plu','PLU']);const barcode=val(d,['barcode','bar_code','ean']);const stock=val(d,['on_hand','onhand','oh','stock','qty','stok']);const rack=val(d,['planogram','rack','rack_name','lokasi_rak']);const dept=val(d,['subdept_name','subdept','department','departemen']);
+ if(name==='—'&&plu==='—'&&stock==='—')throw new Error('Data diterima, tetapi kolom produk tidak cocok. Silakan kirimkan respons API untuk penyesuaian.');
+ result.innerHTML=`<div class="card"><p class="product-name">${esc(name)}</p><div class="grid"><div class="field"><small>PLU</small><strong>${esc(plu)}</strong></div><div class="field"><small>Barcode</small><strong>${esc(barcode)}</strong></div><div class="field"><small>Lokasi rak / Planogram</small><strong>${esc(rack)}</strong></div><div class="field"><small>Departemen</small><strong>${esc(dept)}</strong></div></div><div class="stock"><small>STOK TERSEDIA (OH)</small><strong>${esc(stock)}</strong></div></div>`;
+}
+async function search(){const storeId=$('storeId').value.trim(),plu=$('plu').value.trim();if(!storeId||!plu){result.textContent='Kode toko dan PLU wajib diisi.';return}button.disabled=true;button.textContent='Mencari…';result.textContent='Menghubungi server…';try{const r=await fetch(`/api/produk?storeId=${encodeURIComponent(storeId)}&plu=${encodeURIComponent(plu)}`);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||`Server mengembalikan HTTP ${r.status}`);if(j.ok===false)throw new Error(j.message||'Pencarian gagal.');render(j)}catch(e){result.textContent='Gagal mengambil data: '+e.message}finally{button.disabled=false;button.textContent='Cari'}}
+button.addEventListener('click',search);$('plu').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+</script>
+</body></html>
