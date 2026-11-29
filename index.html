@@ -20,14 +20,14 @@
 <main>
   <h2 class="section-title">Cari barang</h2>
   <label for="storeId">Kode toko / Store ID</label>
-  <input id="storeId" inputmode="numeric" autocomplete="off" placeholder="Masukkan kode toko">
+  <input id="storeId" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="Contoh: ABC123">
   <label for="plu">PLU produk</label>
   <input id="plu" inputmode="numeric" autocomplete="off" placeholder="Masukkan PLU atau barcode">
   <button id="searchBtn" type="button">Cari</button>
-  <p class="hint">Pencarian mengambil data dari server CHECK EXPIRED PRO. Masukkan Store ID yang digunakan oleh aplikasi sumber. Data hanya dibaca, tidak ada perubahan ke server.</p>
+  <p class="hint">Pencarian mengambil data dari server CHECK EXPIRED PRO. Masukkan kode toko yang terdiri dari huruf dan angka sesuai aplikasi sumber. Data hanya dibaca, tidak ada perubahan ke server.</p>
   <h2 class="result-title">Hasil pencarian</h2>
   <div id="result" class="status" aria-live="polite">Masukkan kode toko dan PLU untuk memulai.</div>
-  <div class="foot">CEK STOK BARANG · Versi 0.2.0 · Mode baca saja</div>
+  <div class="foot">CEK STOK BARANG · Versi 0.3.0 · Mode baca saja</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
